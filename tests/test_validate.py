@@ -50,9 +50,11 @@ def test_empty_file_and_single_record():
 
 def test_malformed_json_reports_message_and_column():
     f = findings_of('{"a": 1}\n{"a": 2,}\n')
-    assert [(x["line"], x["column"], x["rule"]) for x in f] == [(2, 8, "malformed-json")]
-    assert "Illegal trailing comma" in f[0]["message"]
-    assert "(column 8)" in f[0]["message"]
+    assert [(x["line"], x["rule"]) for x in f] == [(2, "malformed-json")]
+    # The column and wording of JSON syntax errors differ slightly between Python versions.
+    assert f[0]["column"] in (8, 9)
+    assert f[0]["message"].startswith("Invalid JSON: ")
+    assert f"(column {f[0]['column']})" in f[0]["message"]
 
 
 @pytest.mark.parametrize(

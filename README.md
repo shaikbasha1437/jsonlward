@@ -40,7 +40,7 @@ Exit codes: `0` when the gate passes, `1` when a finding at or above `--fail-on`
 
 ### Example output
 
-`jsonlward demo` prints:
+`jsonlward demo` prints the following on Python 3.13. On Python 3.11 and 3.12 the `malformed-json` message and column can differ slightly, because those versions word some JSON syntax errors differently (for the trailing comma on line 12 they report column 122 instead of 121):
 
 ```text
 samples/planted.jsonl

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import sys
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -18,6 +19,7 @@ def test_readme_basics():
     assert "not on PyPI yet" in README
     assert 'pip install "jsonlward @ git+https://github.com/shaikbasha1437/jsonlward.git"' in README
     assert "github.io" not in README
+    assert "On Python 3.11 and 3.12" in README
     assert "Live demo" not in README
     for word in (
         "--json",
@@ -48,7 +50,16 @@ def test_readme_sample_output_is_real():
     with redirect_stdout(out):
         assert main(["demo"]) == 1
     block = out.getvalue().rstrip("\n")
-    assert block in README
+    if sys.version_info >= (3, 13):
+        assert block in README
+    else:
+        # JSON syntax error wording and columns differ on 3.11 and 3.12; compare the rest.
+        skip = ("malformed-json", "Invalid JSON", "Fix the JSON on this line")
+        readme_lines = README.splitlines()
+        for line in block.splitlines():
+            if not any(k in line for k in skip):
+                assert line in readme_lines, line
+        assert "malformed-json" in block
 
 
 def test_readme_cli_examples_run():
