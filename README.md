@@ -4,11 +4,18 @@ jsonlward validates JSON Lines files (`.jsonl`, `.ndjson`): files with one JSON 
 
 It reports malformed JSON lines with the parser's message and column, invalid UTF-8, a UTF-8 byte order mark, mixed line endings, blank lines, `NaN` and `Infinity`, duplicate keys inside an object, records that are not objects, duplicate record IDs, fields missing from some records, unexpected extra fields, fields whose type changes between records, and null values in fields that are otherwise non-null. An optional `--schema` file checks required fields, field types and undeclared fields.
 
-**jsonlward is not on PyPI yet.** Install it from GitHub as shown below.
-
 ## Install
 
+[![PyPI](https://img.shields.io/pypi/v/jsonlward)](https://pypi.org/project/jsonlward/)
 [![CI](https://github.com/shaikbasha1437/jsonlward/actions/workflows/ci.yml/badge.svg)](https://github.com/shaikbasha1437/jsonlward/actions/workflows/ci.yml)
+
+Install from PyPI:
+
+```bash
+pip install jsonlward
+```
+
+Or install from GitHub:
 
 ```bash
 pip install "jsonlward @ git+https://github.com/shaikbasha1437/jsonlward.git"
@@ -125,7 +132,7 @@ for finding in result["findings"]:
 
 ## GitHub Actions
 
-Copy [`examples/github-actions.yml`](examples/github-actions.yml) into `.github/workflows/`. It installs jsonlward from GitHub, writes a Markdown summary, and uploads a SARIF report.
+Copy [`examples/github-actions.yml`](examples/github-actions.yml) into `.github/workflows/`. It installs jsonlward from PyPI, writes a Markdown summary, and uploads a SARIF report.
 
 ## Rules
 

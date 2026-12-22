@@ -16,7 +16,12 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 def test_readme_basics():
     assert README.startswith("# jsonlward")
-    assert "not on PyPI yet" in README
+    assert "not on PyPI yet" not in README
+    assert "pip install jsonlward\n" in README
+    assert (
+        "[![PyPI](https://img.shields.io/pypi/v/jsonlward)](https://pypi.org/project/jsonlward/)"
+        in README
+    )
     assert 'pip install "jsonlward @ git+https://github.com/shaikbasha1437/jsonlward.git"' in README
     assert "github.io" not in README
     assert "On Python 3.11 and 3.12" in README
@@ -72,7 +77,8 @@ def test_readme_cli_examples_run():
 
 def test_examples_exist():
     workflow = (ROOT / "examples" / "github-actions.yml").read_text(encoding="utf-8")
-    assert "git+https://github.com/shaikbasha1437/jsonlward.git" in workflow
+    assert "pip install jsonlward\n" in workflow
+    assert "git+https" not in workflow
     assert (ROOT / "LICENSE").read_text().startswith("MIT License")
     assert "0.1.0" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 

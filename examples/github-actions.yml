@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install "jsonlward @ git+https://github.com/shaikbasha1437/jsonlward.git"
+      - run: pip install jsonlward
       - name: Validate JSON Lines files
         run: |
           jsonlward validate . --markdown --fail-on none >> "$GITHUB_STEP_SUMMARY"
