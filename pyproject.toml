@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jsonlward"
+version = "0.1.0"
+description = "Validate JSON Lines (.jsonl, .ndjson) files for malformed records, encoding problems, duplicate IDs and inconsistent fields or types."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Basha Shaik" }]
+keywords = [
+  "jsonlines",
+  "jsonl",
+  "ndjson",
+  "json",
+  "validation",
+  "data-quality",
+  "lint",
+  "sarif",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: File Formats :: JSON",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov>=4", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/shaikbasha1437/jsonlward"
+Source = "https://github.com/shaikbasha1437/jsonlward"
+Issues = "https://github.com/shaikbasha1437/jsonlward/issues"
+Changelog = "https://github.com/shaikbasha1437/jsonlward/blob/main/CHANGELOG.md"
+
+[project.scripts]
+jsonlward = "jsonlward.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jsonlward"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/jsonlward", "tests", "examples", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["jsonlward"]
+branch = true
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true

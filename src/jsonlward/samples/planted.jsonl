@@ -1,0 +1,15 @@
+ï»¿{"id": 1, "name": "Alder Books", "city": "Riverton", "email": "alder@example.com", "orders": 12, "note": "opens early"}
+{"id": 2, "name": "Birch Cafe", "city": "Lakeview", "email": "birch@example.com", "orders": 7, "note": "cash only"}
+
+{"id": 3, "name": "Cedar Supply", "city": "Hillcrest", "email": "cedar@example.com", "orders": 3, "note": "wholesale"}
+{"id": 4, "name": "Dune Cycles", "city": "Bayport", "email": "dune@example.com", "orders": "5", "note": "repairs"}
+{"id": 2, "name": "Elm Studio", "city": "Riverton", "email": "elm@example.com", "orders": 9, "note": "by appointment"}
+{"id": 6, "name": "Fern Bakery", "city": "Lakeview", "orders": 4, "note": "closed Mondays"}
+{"id": 7, "name": "Grove Market", "city": "Hillcrest", "email": "grove@example.com", "orders": 2, "note": "organic", "loyalty_tier": "gold"}
+{"id": 8, "name": "Harbor Books", "name": "Harbour Books", "city": "Bayport", "email": "harbor@example.com", "orders": 6, "note": "used books"}
+{"id": 9, "name": "Iris Florist", "city": "Riverton", "email": "iris@example.com", "note": "deliveries", "orders": NaN}
+["Juniper", "Tools"]
+{"id": 11, "name": "Kestrel Goods", "city": "Lakeview", "email": "kestrel@example.com", "orders": 8, "note": "gift wrap",}
+{"id": 12, "name": "Larch Music", "city": "Hillcrest", "email": "larch@example.com", "orders": 5, "note": "lessons"}
+{"id": 13, "name": "Maple Toys", "city": "Bayport", "email": "maple@example.com", "orders": 10, "note": null}
+ÿ

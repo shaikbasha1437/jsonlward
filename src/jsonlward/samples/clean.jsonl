@@ -1,0 +1,6 @@
+{"id": 1, "name": "Alder Books", "city": "Riverton", "email": "alder@example.com", "orders": 12, "rating": 4.5}
+{"id": 2, "name": "Birch Cafe", "city": "Lakeview", "email": "birch@example.com", "orders": 7, "rating": 4}
+{"id": 3, "name": "Cedar Supply", "city": "Hillcrest", "email": "cedar@example.com", "orders": 3, "rating": 3.8}
+{"id": 4, "name": "Dune Cycles", "city": "Bayport", "email": "dune@example.com", "orders": 5, "rating": 4.2}
+{"id": 5, "name": "Elm Studio", "city": "Riverton", "email": "elm@example.com", "orders": 9, "rating": 5}
+{"id": 6, "name": "Fern Bakery", "city": "Lakeview", "email": "fern@example.com", "orders": 4, "rating": 4.7}

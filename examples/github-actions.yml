@@ -1,0 +1,33 @@
+name: JSON Lines validation
+
+on:
+  pull_request:
+    paths:
+      - "**/*.jsonl"
+      - "**/*.ndjson"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  jsonlward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "jsonlward @ git+https://github.com/shaikbasha1437/jsonlward.git"
+      - name: Validate JSON Lines files
+        run: |
+          jsonlward validate . --markdown --fail-on none >> "$GITHUB_STEP_SUMMARY"
+          jsonlward validate . --sarif --fail-on none > jsonlward.sarif
+          jsonlward validate . --fail-on error
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: jsonlward.sarif
